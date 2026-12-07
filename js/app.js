@@ -462,7 +462,18 @@ document.addEventListener('DOMContentLoaded', () => {
       renderHolidaysVacations();
     } else if (tabId === 'tab-stats') {
       renderStatistics();
+    } else if (tabId === 'tab-tools') {
+      renderSubscribeBox();
     }
+  }
+
+  // --- SUSCRIPCIÓN AL CALENDARIO (webcal) ---
+  function renderSubscribeBox() {
+    const nameEl = document.getElementById('subscribeWorkerName');
+    const linkEl = document.getElementById('btnSubscribeWebcal');
+    if (!nameEl || !linkEl || !window.CuadranteCalendar.getSubscriptionUrls) return;
+    nameEl.textContent = state.currentWorker;
+    linkEl.href = window.CuadranteCalendar.getSubscriptionUrls(state.currentWorker).webcal;
   }
 
   function setupNavigation() {
@@ -485,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state.compareWorker2 = DATA.workers.find(w => w !== state.compareWorker1) || 'Alberto H';
       }
       updateWorkerAvatar();
+      renderSubscribeBox();
       loadWorkerNotes();
       populateWorkerSelect();
       populateCompareWorkerSelects();
@@ -517,11 +529,39 @@ document.addEventListener('DOMContentLoaded', () => {
       renderCalendar();
     });
 
-    // Exportar ICS rápido
+    // Acceso rápido: lleva a la suscripción del calendario (se actualiza sola)
     el.quickExportIcsBtn.addEventListener('click', () => {
-      window.CuadranteCalendar.downloadIcs(state.currentWorker, state.calendarMonth);
-      showToast(`Descargando calendario de ${MONTH_NAMES[state.calendarMonth - 1]}...`);
+      switchTab('tab-tools');
+      const box = document.getElementById('subscribeBox');
+      if (box) {
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        box.classList.add('highlight');
+        setTimeout(() => box.classList.remove('highlight'), 2000);
+      }
     });
+
+    // Suscripción webcal: el enlace se recalcula al pulsar por si se ha cambiado de trabajador
+    const subscribeLink = document.getElementById('btnSubscribeWebcal');
+    if (subscribeLink) {
+      subscribeLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        const urls = window.CuadranteCalendar.getSubscriptionUrls(state.currentWorker);
+        window.location.href = urls.webcal;
+        showToast(`Abriendo suscripción al calendario de ${state.currentWorker}...`);
+      });
+    }
+    const copyBtn = document.getElementById('btnCopyIcsUrl');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const url = window.CuadranteCalendar.getSubscriptionUrls(state.currentWorker).https;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('Enlace copiado. Pégalo en Google Calendar u Outlook (Desde URL).');
+        } catch (err) {
+          window.prompt('Copia este enlace de suscripción:', url);
+        }
+      });
+    }
 
     // Tab 1: Botón de acceso rápido al Comparador
     if (el.quickCompareBtn) {

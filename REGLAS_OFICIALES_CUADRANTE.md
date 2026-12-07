@@ -36,7 +36,7 @@ La plantilla consta de 9 trabajadores:
   * **Periodo de Aprendizaje (1 al 14 de Junio)**: Durante sus dos primeras semanas no tiene autonomía para estar solo en turno:
     * No puede realizar turnos de Noche (N) durante esas 2 semanas.
     * No puede trabajar en fines de semana o festivos durante esas 2 semanas (ya que en esos días solo hay 1 trabajador por turno).
-  * **Noches de Feria de Andújar**: Es el **candidato preferente** para realizar las noches de la Feria de Andújar (noches del 4, 5 y 6 de septiembre, complementado con la noche del viernes 3 de septiembre por coherencia y descanso de fin de semana).
+  * **Noches de Feria de Andújar**: Es el **candidato preferente** para realizar las noches de la Feria de Andújar (noches del 10 al 13 de septiembre: viernes 10, sábado 11, domingo 12 y lunes 13 —festivo local—, cubriendo el ciclo festivo y el fin de semana íntegro sin partir).
 
 ---
 

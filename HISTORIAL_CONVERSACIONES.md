@@ -995,6 +995,42 @@ Si, me parece perfecta
    - Documentación actualizada: `REGLAS_OFICIALES_CUADRANTE.md` y `.agents/rules/reglas_cuadrante.md`.
    - Copia sincronizada en el directorio `exportación/`.
 
+---
+
+## 📅 Sesión 20 (7 Dic, Claude Code en Windows) - Eliminación de los Bloques de 5 Noches de Septiembre
+
+### 💬 Mensajes de Antonio:
+- Continuar el proyecto en Claude Code; instalar Python y dependencias en Windows.
+- Confirmar que las noches de Feria de Extra 1 son las del 10 al 13 de septiembre (corregida la Sección 1 de `REGLAS_OFICIALES_CUADRANTE.md`, que aún decía 3-6 sep).
+- Eliminar los dos bloques de 5 noches (Fran Espín 3-7 sep, Paco C 19-23 sep) moviendo el mínimo de días; ofrecer varias opciones.
+- Elegida la **Opción A (25 celdas, 0 reglas rotas)**.
+
+### 🤖 Diagnóstico y Acciones Realizadas:
+1. **Diagnóstico CP-SAT**: corregirlo tocando sólo septiembre es imposible manteniendo las 49 noches exactas de cada titular (el cuello de botella son las cuotas de noches de septiembre por trabajador). Con ventana agosto-octubre el mínimo exacto es **25 celdas**.
+2. **Opciones evaluadas**: A (25 celdas ago-oct, 0 reglas rotas); B (14 celdas sólo sep, noches 48/50); C (23 celdas, sólo corrige a Paco); propuesta del usuario (6 celdas, 2 fines de semana partidos, 1 noche suelta de Extra 1 y noches 48/50).
+3. **Cambios aplicados (Opción A)**:
+   - Alberto H: 13/8 N→libre, 14/8 N→M, 15/8 libre→M, 7/9 M→N, 7/10 T→N.
+   - Fran Espín: 13/8 libre→N, 14/8 M→N, 15/8 M→libre, 7/9 N→libre, 9/9 libre→M, 7/10 libre→M, 24/10 N→libre.
+   - Paco C: 3/9 libre→M, 23/9 N→libre, 24/10 libre→N, 26/10 M→libre.
+   - A. León: 23/9 libre→N, 7/10 N→libre.
+   - Santi M: 7/10 M→libre, 26/10 libre→M.
+   - Miguel B: 7/9 libre→T, 8/9 T→libre.
+   - Extra 1: 7/9 T→M, 8/9 libre→T, 9/9 M→libre.
+   - Nuevos bloques: Fran 13-14 ago y 3-6 sep; Alberto 7-9 sep y 7-9 oct; Paco 19-22 sep y 21-24 oct; León 23-26 sep y 5-6 oct.
+4. **Resultado**: `audit_v3_final.py` → 0 errores, 0 fines de semana partidos; ningún bloque de noches fuera de 2-4 en todo el año. Se mantienen 220 días, 49 noches y festivos (48/47) de todos; Alberto H pasa a 95M/76T (+1M/-1T).
+5. **Entregables**: regenerados con `export_v3_deliverables.py`; `sw.js` → `cuadrante-2027-v20.0`. Respaldo previo en `checkpoints/pre_sesion20_bloques5/`.
+6. **Auditoría ampliada**: `audit_v3_final.py` comprueba ahora noches sueltas (salvo 31 dic), bloques de 5 o más noches y más de 7 noches/mes.
+7. **Corrección en la web (arrastrada de la Sesión 19)**: `js/cuadrante_data.js` seguía marcando el 6 de septiembre como festivo local de Feria (afectaba al sombreado de la matriz y a los avisos de festivo del validador de permutas). `export_v3_deliverables.py` fuerza ahora el festivo el 13 de septiembre y marca 11-13 sep como "Feria de Andújar". `sw.js` → `cuadrante-2027-v20.1`. Verificado en el navegador.
+8. **Peticiones personales de A. León** (comunión el sábado 8 de mayo y boda el sábado 28 de agosto; en ambos tenía las noches de viernes y sábado). Se buscaron permutas con CP-SAT sin tocar días críticos (festivos oficiales, Romería 23-26 abr, Feria 10-13 sep, vacaciones y vísperas, eventos personales) minimizando celdas y compañeros implicados. Elegidas **M1 + A1** (57 celdas):
+   - **Mayo (M1, Miguel B y Santi M)**: Miguel hace las noches 7-8 may y León las 5-6 may; León libre 7-9 may. Reajustes: Miguel 16/4 libre→T, 4/5 M→libre, 10/5 M→libre, 27/5 libre→T, 28/5 M→T, 29-30/5 T→libre, 31/5 T→M; León 4/5 T→M, 10/5 libre→M, 27/5 T→libre, 29-30/5 libre→T, 31/5 M→T; Santi 28/5 T→M.
+   - **Agosto (A1, Santi M y Paco C)**: Santi hace las noches 27-28 ago; Paco las noches 1-2 sep (antes de Santi); León las noches 28-29 jul (antes de Paco) y las tardes del fin de semana 14-15 ago (antes de Paco); León libre 28-29 ago y trabaja de tarde el viernes 27. Resto de reajustes en `checkpoints/pre_sesion20_leon/` (diferencia con el estado actual).
+   - Resultado: 0 errores de auditoría; 220 días, 49 noches y festivos (48/47) sin cambios. Santi pasa a 98M/73T, Miguel 97M/74T, Paco 96M/75T, León 95M/76T. `sw.js` → `cuadrante-2027-v20.2`. Respaldo previo en `checkpoints/pre_sesion20_leon/`.
+9. **Calendario del móvil por suscripción (webcal)**. Problema: al importar el `.ics` en el iPhone, iOS ignora el nombre del calendario y mete los turnos en uno existente (p. ej. "Trabajo"); al reimportar no se borran los antiguos (además el UID incluía el tipo de turno y cada cambio duplicaba eventos). Ningún archivo `.ics` puede borrar eventos importados de forma fiable.
+   - Nuevo `generate_ics_subscriptions.py` (lo ejecuta `export_v3_deliverables.py`): genera `calendarios/<Trabajador>.ics` con calendario propio "Cuadrante 2027 - <Trabajador>", zona horaria Europe/Madrid, UID estable por trabajador y fecha, vacaciones como día completo y aviso 90 min antes. Sólo reescribe un calendario si cambian sus turnos.
+   - Web: bloque "Suscribirme al calendario (recomendado)" en Ajustes con enlace `webcal://` (iPhone/Mac) y "Copiar enlace" (Google Calendar/Outlook); el botón de Mi Cuadrante pasa a "Añadir mis turnos al móvil". La descarga clásica se mantiene con UID estable. `sw.js` → `cuadrante-2027-v21.0`. Manual actualizado.
+   - El exportador escribe ahora JSON y `cuadrante_data.js` con saltos de línea LF (como el repositorio).
+10. **GitHub**: instalados Git y GitHub CLI; carpeta enlazada con `tirijaen/Cuadrante-2027` (sesión de `gh` iniciada por el usuario). Se recuperaron los archivos que sólo estaban en el repositorio (`exportación/`, checkpoints) y se ignoró `.claude/`.
+
 
 
 

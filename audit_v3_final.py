@@ -156,6 +156,29 @@ for w_i, w_name in enumerate(workers):
             broken_weekends += 1
             errors.append(f"{w_name} tiene fin de semana partido en {dates[fri]}..{dates[sun]}")
 
+# 8.1 Ergonomía de noches: bloques de 2 a 4 noches (prohibida noche suelta salvo 31 dic, prohibido >= 5) y máximo 7 noches/mes
+for w_i, w_name in enumerate(workers):
+    if w_name == "Hilario": continue
+    shifts = [s.strip() for s in matrix_plain[w_i]]
+    d_idx = 0
+    while d_idx < len(dates):
+        if shifts[d_idx] == "N":
+            end = d_idx
+            while end + 1 < len(dates) and shifts[end + 1] == "N":
+                end += 1
+            length = end - d_idx + 1
+            if length == 1 and dates[d_idx] != datetime.date(2027, 12, 31):
+                errors.append(f"{w_name} tiene una noche suelta el {dates[d_idx]}")
+            if length >= 5:
+                errors.append(f"{w_name} tiene un bloque de {length} noches seguidas ({dates[d_idx]} a {dates[end]})")
+            d_idx = end + 1
+        else:
+            d_idx += 1
+    for m in range(1, 13):
+        n_month = sum(1 for d_idx, dt in enumerate(dates) if dt.month == m and shifts[d_idx] == "N")
+        if n_month > 7:
+            errors.append(f"{w_name} tiene {n_month} noches en el mes {m} (máximo 7)")
+
 # 9. Coberturas diarias: exactamente 1N todos los días
 for d_idx, dt in enumerate(dates):
     n_cnt = sum(1 for w_i in range(len(workers)) if matrix_plain[w_i][d_idx].strip() == "N")

@@ -138,7 +138,7 @@ hist_data['festivos']['totals'] = totals
 
 # Guardar js/historical_data.js
 new_content = 'window.HISTORICAL_DATA = ' + json.dumps(hist_data, indent=2, ensure_ascii=False) + ';\n'
-with open('js/historical_data.js', 'w', encoding='utf-8') as f:
+with open('js/historical_data.js', 'w', encoding='utf-8', newline='\n') as f:
     f.write(new_content)
 
 print('js/historical_data.js actualizado con éxito!')

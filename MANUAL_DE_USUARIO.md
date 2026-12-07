@@ -67,7 +67,12 @@ La aplicación del **Cuadrante 2027 del HAG de Andújar** ha sido concebida y de
   * 🟣 **Noche (23:00 - 07:00)**
   * 🟢 **Descanso / Vacaciones**
 * **Notas Privadas:** Pulsa sobre cualquier día del calendario para añadir una nota personal (ej: *"Cita dentista 10:00"*, *"Cumpleaños familiar"*, *"Asunto propio"*). Se marcará con un lápiz y solo tú podrás leerla.
-* **Sincronización Móvil (.ics):** Pulsa el botón *"Sincronizar mi Cuadrante (.ics)"* para volcar todas tus guardias en Google Calendar, Apple Calendar o Outlook con alarmas previas automáticas.
+* **Turnos en el calendario del móvil (suscripción):** Pulsa *"Añadir mis turnos al móvil"*. Te lleva a *Ajustes → Suscribirme al calendario*:
+  * **iPhone / iPad / Mac:** pulsa *Suscribirme (iPhone / Mac)* y confirma. Aparece un calendario propio llamado *"Cuadrante 2027 - Tu nombre"*, separado de tus calendarios personales, que **se actualiza solo** cada vez que cambia el cuadrante oficial. Para quitarlo: app Calendario → Calendarios → (i) → *Cancelar suscripción*.
+  * **Android / Google Calendar:** pulsa *Copiar enlace* y, desde el ordenador, en *calendar.google.com* ve a *Otros calendarios → + → Desde URL* y pégalo.
+  * **Outlook:** *Agregar calendario → Suscribirse desde la web* con el enlace copiado.
+  * Si antes importaste un archivo `.ics`, esos turnos se quedaron en el calendario donde los añadiste (por ejemplo *"Trabajo"*) y no se actualizan: bórralos para no verlos repetidos. Si en ese calendario solo estaban los turnos, puedes eliminar el calendario entero.
+  * La descarga clásica de un archivo `.ics` sigue disponible en *Ajustes*, pero es una copia fija que no se actualiza.
 
 ### 2. Equipo y Coberturas
 * **Dotación del Día en Tiempo Real:** Selector de fecha diario que desglosa quién cubre la Mañana, la Tarde y la Noche ese día, junto con la lista del personal en Descanso o Vacaciones.
@@ -145,7 +150,7 @@ Sigue estos 10 pasos para empezar a usar la aplicación al 100%:
 |:---:|---|---|---|
 | **1** | **Selecciona tu nombre** | Menú desplegable superior derecho | La app recordará tu perfil para siempre en tu móvil. |
 | **2** | **Consulta tu turno de hoy** | Pestaña *Mi Cuadrante* | Ves tu horario y qué compañeros entran contigo. |
-| **3** | **Sincroniza con tu móvil** | Botón azul *Sincronizar mi Cuadrante (.ics)* | Se añaden todas tus guardias a tu calendario con alarmas. |
+| **3** | **Suscríbete desde tu móvil** | Botón azul *Añadir mis turnos al móvil* | Tus turnos aparecen en un calendario propio que se actualiza solo. |
 | **4** | **Apunta notas privadas** | Haz clic en cualquier día del calendario | Anota citas, asuntos propios o eventos personales. |
 | **5** | **Comprueba la dotación diaria** | Pestaña *Equipo y Coberturas* | Consulta quién está de mañana, tarde o noche hoy. |
 | **6** | **Pide un cambio de turno** | Pestaña *Permutas Inteligentes* | Elige el día: el semáforo te dice quién cumple la ley para cambiar. |

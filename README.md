@@ -36,11 +36,14 @@ El cuadrante actual se encuentra en un estado de **perfección matemática y cum
 
 ```text
 exportación/
+├── CLAUDE.md                              <- Guía de contexto y reglas automática para Claude Code / Claude Projects
+├── PROMPT_INICIO_CLAUDE.md                <- Instrucciones paso a paso y prompt inicial para retomar en Claude
+├── requirements.txt                       <- Dependencias Python (openpyxl, ortools)
 ├── README.md                              <- Este documento guía de relevo para agentes
 │
 ├── 📖 DOCUMENTACIÓN Y REGLAS OFICIALES
 │   ├── REGLAS_OFICIALES_CUADRANTE.md      <- Compendio exhaustivo de reglas, descansos y metodología en 3 fases
-│   ├── HISTORIAL_CONVERSACIONES.md        <- Registro íntegro de sesiones (1 a 16) con peticiones y resoluciones
+│   ├── HISTORIAL_CONVERSACIONES.md        <- Registro íntegro de sesiones (1 a 19) con peticiones y resoluciones
 │   ├── HISTORIAL_FESTIVOS_Y_VACACIONES.md <- Histórico de festivos 2011-2027 y rotación quincenal de vacaciones
 │   ├── MANUAL_DE_USUARIO.md               <- Guía de uso de la aplicación web y PWA
 │   ├── reglas cuadrante.odt               <- Documento inicial con requerimientos originales del usuario
@@ -55,12 +58,14 @@ exportación/
 │
 ├── ⚙️ SCRIPTS DE RESOLUCIÓN Y AUDITORÍA
 │   ├── audit_v3_final.py                  <- Auditoría integral (ejecuta y verifica 100% de reglas con 0 errores)
-│   ├── solve_v5_equidad.py                <- Optimizador CP-SAT (Google OR-Tools) para equilibrado de festivos
+│   ├── solve_v6_feria.py                  <- Optimizador CP-SAT (Google OR-Tools) para equilibrado y ajustes
 │   ├── export_v3_deliverables.py          <- Generador automático de Excel y js/cuadrante_data.js desde el JSON
-│   ├── restaurar_punto_oro.py             <- Script de restauración inmediata al Punto de Oro inmutable
-│   ├── restaurar_punto_oro.sh             <- Script bash de restauración rápida
+│   ├── sync_historical_festivos.py        <- Sincronizador de festivos históricos hacia js/historical_data.js
+│   ├── restaurar_checkpoint_relevo.py/.sh <- Restauración al Checkpoint Relevo 2027
+│   ├── restaurar_punto_oro.py/.sh         <- Script de restauración inmediata al Punto de Oro inmutable
 │   └── checkpoints/
-│       └── punto_oro_2027/                <- Respaldo inmutable del Punto de Oro
+│       ├── checkpoint_relevo_2027/        <- Respaldo completo del estado actual (Sesión 19)
+│       └── punto_oro_2027/                <- Respaldo inmutable del Punto de Oro (Sesión 14)
 │
 ├── 🌐 APLICACIÓN WEB INTERACTIVA (PWA)
 │   ├── index.html                         <- Aplicación web interactiva (visores mensual, personal, equidad, etc.)
@@ -109,7 +114,7 @@ python3 export_v3_deliverables.py
 
 ### 3. Re-resolver u Optimizar el Cuadrante con CP-SAT:
 ```bash
-python3 solve_v5_equidad.py
+python3 solve_v6_feria.py
 ```
 *Utiliza Google OR-Tools para optimizar y generar una nueva solución conservando equidad.*
 

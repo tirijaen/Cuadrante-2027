@@ -17,6 +17,20 @@ window.CuadranteCalendar = (function () {
     return `${y}${pad(m)}${pad(d)}T${pad(hh)}${pad(mm)}00`;
   }
 
+  /** Nombre de archivo seguro; debe coincidir con slug() de generate_ics_subscriptions.py */
+  function workerSlug(workerName) {
+    return workerName.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  }
+
+  /**
+   * Enlaces de suscripción al calendario publicado en calendarios/<Trabajador>.ics
+   * @returns {{https: string, webcal: string}}
+   */
+  function getSubscriptionUrls(workerName) {
+    const https = new URL(`calendarios/${workerSlug(workerName)}.ics`, window.location.href).href;
+    return { https, webcal: https.replace(/^https?:/, 'webcal:') };
+  }
+
   function getNextDay(dateStr) {
     const dt = new Date(dateStr + 'T12:00:00');
     dt.setDate(dt.getDate() + 1);
@@ -66,7 +80,7 @@ window.CuadranteCalendar = (function () {
         const nextDayStr = getNextDay(dateStr).replace(/-/g, '');
         const dayStr = dateStr.replace(/-/g, '');
         lines.push('BEGIN:VEVENT');
-        lines.push(`UID:cuadrante-2027-vac-${workerName}-${dateStr}@andujar.cuadrante`);
+        lines.push(`UID:cuadrante2027-${workerSlug(workerName)}-${dateStr.replace(/-/g, '')}@andujar.cuadrante`);
         lines.push(`DTSTAMP:${nowStr}`);
         lines.push(`DTSTART;VALUE=DATE:${dayStr}`);
         lines.push(`DTEND;VALUE=DATE:${nextDayStr}`);
@@ -109,7 +123,8 @@ window.CuadranteCalendar = (function () {
       const description = `Cuadrante 2027 Andújar\\nTrabajador: ${workerName}\\nHorario: ${startTime} a ${endTime}${holidayInfo}\\nTipo: ${DATA.shiftTypes[shift] ? DATA.shiftTypes[shift].name : shift}`;
 
       lines.push('BEGIN:VEVENT');
-      lines.push(`UID:cuadrante-2027-${workerName}-${dateStr}-${base}@andujar.cuadrante`);
+      // UID estable por trabajador y fecha (sin el tipo de turno): si el turno cambia, el evento se actualiza en lugar de duplicarse
+      lines.push(`UID:cuadrante2027-${workerSlug(workerName)}-${dateStr.replace(/-/g, '')}@andujar.cuadrante`);
       lines.push(`DTSTAMP:${nowStr}`);
       lines.push(`DTSTART:${formatIcsDateTime(dateStr, startTime)}`);
       lines.push(`DTEND:${formatIcsDateTime(endDateStr, endTime)}`);
@@ -158,6 +173,8 @@ window.CuadranteCalendar = (function () {
 
   return {
     generateIcs,
-    downloadIcs
+    downloadIcs,
+    workerSlug,
+    getSubscriptionUrls
   };
 })();

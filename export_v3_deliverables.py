@@ -171,7 +171,7 @@ export_excel("Cuadrante_2027_Andujar_V3.xlsx")
 export_excel("Cuadrante_2027_Andujar.xlsx")
 
 # Update cuadrante_2027.json
-with open("cuadrante_2027.json", "w", encoding="utf-8") as f:
+with open("cuadrante_2027.json", "w", encoding="utf-8", newline="\n") as f:
     json.dump(data, f, indent=2, ensure_ascii=False)
 print("Updated cuadrante_2027.json successfully!")
 
@@ -188,10 +188,25 @@ if match:
     js_data["matrix_dot"] = matrix_dot
     if "holidays" in js_data and "2027-04-23" in js_data["holidays"]:
         js_data["holidays"].pop("2027-04-23")
+    # Feria: el festivo local es el 13 de septiembre (no el 6). Feria diurna 11-13 sep.
+    hol = js_data.get("holidays", {})
+    hol.pop("2027-09-06", None)
+    hol["2027-09-13"] = "Feria de Septiembre (Fiesta Local)"
+    js_data["holidays"] = dict(sorted(hol.items()))
+    spec = js_data.get("specialDates", {})
+    spec.pop("2027-09-06", None)
+    spec["2027-09-11"] = "Feria de Andújar"
+    spec["2027-09-12"] = "Feria de Andújar"
+    spec["2027-09-13"] = "Feria de Andújar"
+    js_data["specialDates"] = dict(sorted(spec.items()))
     new_js = "// Cuadrante 2027 Andújar - Datos Oficiales V3 (Descanso 2 días tras noche)\nwindow.CUADRANTE_DATA = " + json.dumps(js_data, indent=2, ensure_ascii=False) + ";\n"
-    with open("js/cuadrante_data.js", "w", encoding="utf-8") as f:
+    with open("js/cuadrante_data.js", "w", encoding="utf-8", newline="\n") as f:
         f.write(new_js)
     print("Updated js/cuadrante_data.js successfully!")
+
+# Calendarios de suscripción (webcal) por trabajador: calendarios/<Trabajador>.ics
+import generate_ics_subscriptions
+generate_ics_subscriptions.main()
 
 # Sincronizar datos históricos (Cuadrante 2026 para Agente.xlsx y js/historical_data.js)
 import sync_historical_festivos
