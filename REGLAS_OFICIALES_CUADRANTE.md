@@ -28,7 +28,7 @@ La plantilla consta de 9 trabajadores:
   * Solo puede trabajar en turnos de **Mañana (M)** y **Tarde (T)** de lunes a viernes laborables.
   * **NUNCA** realiza turnos de **Noche (N)**.
   * **NUNCA** trabaja en **fines de semana** (Sábado, Domingo) ni en **días festivos**.
-  * Sus 220 jornadas anuales se reparten de forma perfectamente equilibrada y simétrica: **exactamente 110 Mañanas y 110 Tardes** (mediante intercambios con los turnos de tarde laborables de los compañeros, respetando estrictamente los descansos de 12h y sin alterar noches ni festivos).
+  * Sus 220 jornadas anuales se reparten de forma perfectamente equilibrada y simétrica: **110 Mañanas y 110 Tardes** como objetivo; en 2027 queda en **121 Mañanas y 99 Tardes** por excepción pactada con él en la Sesión 21 para reducir sus tardes de viernes y vísperas (mediante intercambios con los turnos de tarde laborables de los compañeros, respetando estrictamente los descansos de 12h y sin alterar noches ni festivos).
 * **Extra 1**:
   * Contratado exclusivamente durante los 4 meses de verano: **Junio, Julio, Agosto y Septiembre** (para refuerzo y cobertura de vacaciones). En el resto de meses no trabaja (0 días).
   * Realiza entre 80 y 88 días anuales, pudiendo trabajar **hasta 22 días al mes** en los meses estivales.
@@ -165,6 +165,7 @@ Entre los 7 trabajadores en rotación completa (excluyendo a Hilario y Extra 1) 
 * **Noches trabajadas**: Diferencia máxima de **3 noches** ($\max - \min \le 3$).
 * **Mañanas trabajadas**: Diferencia máxima de **5 mañanas** ($\max - \min \le 5$).
 * **Tardes trabajadas**: Diferencia máxima de **5 tardes** ($\max - \min \le 5$).
+* **Excepción 2027 (Sesión 21)**: Antonio J, que elabora el cuadrante, queda fuera de la paridad de mañanas y tardes (asume tardes de más: 91M/80T). La paridad M/T se exige entre los otros 6.
 
 ---
 

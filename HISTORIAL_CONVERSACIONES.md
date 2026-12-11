@@ -1031,9 +1031,13 @@ Si, me parece perfecta
    - El exportador escribe ahora JSON y `cuadrante_data.js` con saltos de línea LF (como el repositorio).
 10. **GitHub**: instalados Git y GitHub CLI; carpeta enlazada con `tirijaen/Cuadrante-2027` (sesión de `gh` iniciada por el usuario). Se recuperaron los archivos que sólo estaban en el repositorio (`exportación/`, checkpoints) y se ignoró `.claude/`.
 
+## 📅 Sesión 21 - Conciliación con Hilario (viernes por la tarde y vísperas de festivo)
 
-
-
-
-
-
+1. **Queja de Hilario**: muchos viernes de tarde y tardes antes de festivos. Datos: 30 de sus 46 viernes trabajados eran de tarde (consecuencia de la regla de 12 h: cada semana empieza de mañana y termina de tarde); en vísperas, 7 de tarde, 4 de mañana y 2 libres. Como contexto, los fijos trabajan 20-22 sábados, 17-25 domingos y 49 noches; Hilario ninguno.
+2. **Permutas pactadas** (mismo día, intercambio M↔T salvo indicación):
+   - 4 y 5 ene: Hilario M, Antonio J T. 28 ene: Miguel M, Alberto T. 12 mar: Hilario M, Fran T. 24 mar: Hilario M, Miguel T.
+   - 24 may: Miguel M, Antonio J T. 25 may: Miguel M, Paco T. 11 jun: Hilario M, Extra 1 T. 16 jul y 5 oct: Hilario M, Paco T.
+   - 6 oct: Hilario libre→M. 17 dic: Hilario M, Santi T. 23 y 24 dic: Hilario M, León T. 31 dic: Hilario T→libre.
+   - Compensación de paridad: 5 abr Miguel M→T, Paco T→M.
+3. **Excepciones aprobadas por el usuario**: Hilario queda en 121M/99T (antes 110/110) y Antonio J queda fuera de la paridad M/T (91M/80T). Se descartaron la compensación completa (22 celdas, Hilario 110/110) y la permuta Antonio J/Miguel del 13-14 ene.
+4. **Resultado**: 220 días para todos, noches, festivos, fines de semana y vacaciones sin cambios. `audit_v3_final.py` actualizado con las dos excepciones. `sw.js` → `cuadrante-2027-v21.1`. Respaldo previo en `checkpoints/pre_sesion21_hilario/`.

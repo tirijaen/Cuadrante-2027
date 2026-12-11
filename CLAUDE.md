@@ -9,10 +9,11 @@ Este proyecto gestiona la planificación, auditoría matemática, exportación a
 El cuadrante oficial (`cuadrante_2027_v3.json`) está validado al **100% con 0 errores** mediante `audit_v3_final.py`:
 - **Plantilla (9 trabajadores)**:
   - **7 fijos en rotación completa (M, T, N, Festivos)**: `Antonio J`, `Santi M`, `Alberto H`, `Fran Espin`, `Miguel B`, `Paco C`, `A. Leon` — **220 días/año**, **49 noches/año** cada uno ($\Delta = 0$), **48 festivos/fines de semana** (6 trabajadores) y **47** (`A. Leon`, $\Delta = 1$).
-  - **Hilario**: **220 días/año** (**110 Mañanas + 110 Tardes**), **0 noches**, **0 festivos**, **0 fines de semana**.
+  - **Hilario**: **220 días/año** (**121 Mañanas + 99 Tardes**, excepción pactada en la Sesión 21), **0 noches**, **0 festivos**, **0 fines de semana**.
   - **Extra 1** (refuerzo Jun-Sep): **81 días/año** (33 M, 26 T, 22 N, 12 festivos, 5 fines de semana).
 - **Último hito (Sesión 19)**: Reubicación del festivo local de Feria al **13 de septiembre** (`solve_v6_feria.py`), asignando Feria diurna (11-13 sep) a `Paco C` (M) y `Antonio J` (T), y Feria nocturna (10-13 sep) a `Extra 1`, manteniendo **0 errores** y **0 fines de semana partidos**.
 - **Sesión 20**: Eliminados los bloques de 5 noches de septiembre (Fran Espín y Paco C) con 25 celdas cambiadas entre agosto y octubre (Opción A), sin romper ninguna regla. Ningún bloque de noches fuera de 2–4 en todo el año. Respaldo previo en `checkpoints/pre_sesion20_bloques5/`.
+- **Sesión 21**: Permutas pactadas con Hilario (menos tardes de viernes y vísperas) + 1 permuta Miguel/Paco. **Excepciones aprobadas por el usuario**: Hilario queda en 121M/99T y Antonio J (autor del cuadrante, 91M/80T) queda fuera de la paridad de mañanas/tardes; `audit_v3_final.py` lo refleja. Respaldo previo en `checkpoints/pre_sesion21_hilario/`.
 - **Entorno Windows**: Python 3.12 en `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` (los alias `python`/`python3` apuntan a la Microsoft Store y no funcionan). Usar `$env:PYTHONIOENCODING="utf-8"` para que la salida con acentos no falle.
 
 ---

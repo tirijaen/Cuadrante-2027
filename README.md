@@ -19,13 +19,13 @@ El cuadrante actual se encuentra en un estado de **perfección matemática y cum
 | **Miguel B** | 220 | 96 | 75 | 49 | **48** | 15 |
 | **Paco C** | 220 | 95 | 76 | 49 | **48** | 17 |
 | **A. Leon** | 220 | 95 | 76 | 49 | **47** | 19 |
-| **Hilario** | 220 | **110** | **110** | 0 | **0** | 0 |
+| **Hilario** | 220 | **121** | **99** | 0 | **0** | 0 |
 | **Extra 1** (Refuerzo Verano) | 81 | 33 | 26 | 22 | **12** | 5 |
 
 ### 🎯 Logros Clave Asegurados:
 1. **Noches Anuales**: Exactamente **49 noches** para los 7 trabajadores fijos ($\Delta = 0$).
 2. **Equidad de Festivos**: 48 para 6 trabajadores y 47 para Antonio León ($\Delta = 1$, paridad matemática absoluta).
-3. **Simetría de Hilario**: Exactamente **110 Mañanas y 110 Tardes**, sin fines de semana, sin festivos y sin noches.
+3. **Reparto de Hilario**: **121 Mañanas y 99 Tardes** (excepción pactada en la Sesión 21), sin fines de semana, sin festivos y sin noches.
 4. **Fines de Semana Partidos**: **0** en todo el año (todos los fines de semana se trabajan completos o se libran completos).
 5. **Descanso Ergonómico**: Mínimo 12 horas entre turnos y **2 días libres obligatorios** tras finalizar cualquier ciclo de noches.
 6. **Límite Mensual**: Máximo 21 días en meses regulares (nunca 22 días).
@@ -152,7 +152,7 @@ Cualquier cambio que propongas o realices **DEBE** respetar estrictamente lo sig
 3. **Equidad de Festivos y Fines de Semana**:
    - La suma de turnos en festivos y fines de semana debe tener una diferencia máxima de 1 día entre los 7 fijos ($\Delta \le 1$). Actualmente: 6 trabajadores con 48 festivos y 1 con 47 festivos.
 4. **Régimen de Hilario**:
-   - Solo Mañanas y Tardes (110 M y 110 T).
+   - Solo Mañanas y Tardes (121 M y 99 T en 2027, excepción pactada).
    - Nunca fines de semana, nunca festivos, nunca noches.
 5. **Ergonomía de Descanso**:
    - Nunca Tarde seguida de Mañana al día siguiente (mínimo 12h de descanso).

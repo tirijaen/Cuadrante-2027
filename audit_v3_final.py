@@ -39,8 +39,9 @@ for d_idx, dt in enumerate(dates):
 
 h_m = sum(1 for s in matrix_plain[h_idx] if s.strip() == "M")
 h_t = sum(1 for s in matrix_plain[h_idx] if s.strip() == "T")
-if h_m != 110 or h_t != 110:
-    errors.append(f"Hilario no tiene paridad 110M / 110T: Mañanas={h_m}, Tardes={h_t}")
+# Excepción pactada con Hilario (Sesión 21): 121 Mañanas / 99 Tardes tras sus permutas de viernes y vísperas
+if h_m != 121 or h_t != 99:
+    errors.append(f"Hilario no tiene el reparto pactado 121M / 99T: Mañanas={h_m}, Tardes={h_t}")
 
 # 3. Extra 1: no trabaja fuera de verano, no noches ni findes en junio 1-14, hasta 22 días/mes
 e_idx = w_map["Extra 1"]
@@ -256,8 +257,10 @@ if n_workers_23 != ["A. Leon"]:
 
 # 11. Criterios de Equidad Anual (Sección 7)
 reg_workers = ["Antonio J", "Santi M", "Alberto H", "Fran Espin", "Miguel B", "Paco C", "A. Leon"]
-m_counts = [sum(1 for s in matrix_plain[w_map[w]] if s.strip() == "M") for w in reg_workers]
-t_counts = [sum(1 for s in matrix_plain[w_map[w]] if s.strip() == "T") for w in reg_workers]
+# Excepción (Sesión 21): Antonio J (autor del cuadrante) queda fuera de la paridad M/T; asume tardes de más
+mt_workers = [w for w in reg_workers if w != "Antonio J"]
+m_counts = [sum(1 for s in matrix_plain[w_map[w]] if s.strip() == "M") for w in mt_workers]
+t_counts = [sum(1 for s in matrix_plain[w_map[w]] if s.strip() == "T") for w in mt_workers]
 n_counts = [sum(1 for s in matrix_plain[w_map[w]] if s.strip() == "N") for w in reg_workers]
 fest_counts = [sum(1 for s in matrix_dot[w_map[w]] if "." in s) for w in reg_workers]
 
