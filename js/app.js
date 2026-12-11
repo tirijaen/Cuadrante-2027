@@ -3226,9 +3226,9 @@ ${debt.notes ? `• *Notas:* ${debt.notes}\n` : ''}
   function renderEquityTable() {
     let html = '';
     DATA.workers.forEach(w => {
-      let tot = 0, m = 0, t = 0, n = 0, hol = 0, wkWk = 0;
+      let tot = 0, m = 0, t = 0, n = 0, hol = 0;
 
-      DATA.dates.forEach((dStr, idx) => {
+      DATA.dates.forEach((dStr) => {
         const s = getEffectiveShift(w, dStr);
         const b = window.CuadranteValidator.getBaseShift(s);
         if (b !== 'L') {
@@ -3237,13 +3237,6 @@ ${debt.notes ? `• *Notas:* ${debt.notes}\n` : ''}
           if (b === 'T') t++;
           if (b === 'N') n++;
           if (s.includes('.')) hol++;
-        }
-        const dt = new Date(dStr + 'T12:00:00');
-        if (dt.getDay() === 6 && DATA.dates[idx + 1]) {
-          const sNext = getEffectiveShift(w, DATA.dates[idx + 1]);
-          if (b !== 'L' && window.CuadranteValidator.getBaseShift(sNext) !== 'L') {
-            wkWk++;
-          }
         }
       });
 
@@ -3256,7 +3249,6 @@ ${debt.notes ? `• *Notas:* ${debt.notes}\n` : ''}
           <td style="color:var(--shift-t);">${t}</td>
           <td style="color:var(--shift-n);">${n}</td>
           <td style="color:var(--shift-fest);">${hol}</td>
-          <td>${wkWk}</td>
         </tr>
       `;
     });
